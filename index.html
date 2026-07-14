@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PERMATRAGO</title>
+<style>
+body{font-family:Segoe UI,Arial;background:#eef2f7;margin:0}header{background:#003366;color:#fff;padding:16px;text-align:center}
+.container{max-width:650px;margin:40px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.15);text-align:center}
+input,button{width:100%;padding:14px;margin-top:14px;font-size:17px;box-sizing:border-box}
+button{background:#005baa;color:#fff;border:none;border-radius:8px;cursor:pointer}
+#load,#docs,#result,#final{display:none}.bar{height:22px;background:#ddd;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:#1976d2}
+.big{font-size:32px;color:#c00;font-weight:bold}.beer{width:220px;margin-top:20px}.note{font-size:12px;color:#666;font-style:italic}
+</style></head><body>
+<header><h2>🛢️ Sistema de Gestión Documental</h2></header>
+<div class="container" id="p1"><h1>PERMATRAGO®</h1><p><b>Validación de acceso</b></p>
+<p>Ingrese sus nombres completos</p><input id="nombre" placeholder="Nombres completos">
+<p>Seleccione la fecha actual</p><input type="date" id="fecha">
+<p id="err" style="color:red;display:none"></p><button onclick="go()">Siguiente</button></div>
+<div class="container" id="load"><h2>Verificando credenciales...</h2><div class="bar"><div class="fill" id="fill"></div></div><p id="pct">0%</p></div>
+<div class="container" id="docs"><h2>Repositorio Documental</h2><button onclick="showResult()">📘 Instructivo PERMATRAGO</button><button onclick="showResult()">📄 Formulario PERMATRAGO</button></div>
+<div class="container" id="result"><h2>Documento no disponible</h2><p>Error 404</p><div class="big">😂 BUSCA QUIEN TE DA...<br>Y TE LO TRAGAS 😂</div><button onclick="nextFinal()">Aceptar</button></div>
+<div class="container" id="final"><img src="cerveza.png" class="beer"><p class="note">😏 ¡Mal pensados!... Hablábamos del vaso de cerveza 🍺</p></div>
+<script>
+const t=new Date().toISOString().slice(0,10);fecha.value=t;
+function go(){err.style.display='none'; if(nombre.value.trim()==""){err.textContent="Ingrese sus nombres.";err.style.display='block';return;} if(fecha.value!=t){err.textContent="Seleccione la fecha de hoy.";err.style.display='block';return;} p1.style.display='none';load.style.display='block';let p=0;let i=setInterval(()=>{p+=2;fill.style.width=p+'%';pct.textContent=p+'%';if(p>=100){clearInterval(i);load.style.display='none';docs.style.display='block';}},40);}
+function showResult(){docs.style.display='none';result.style.display='block';}
+function nextFinal(){result.style.display='none';final.style.display='block';}
+</script></body></html>
