@@ -17,7 +17,13 @@ button{background:#005baa;color:#fff;border:none;border-radius:8px;cursor:pointe
 <div class="container" id="result"><h2>Documento no disponible</h2><p>Error 404</p><div class="big">😂 BUSCA QUIEN TE DA...<br>Y TE LO TRAGAS 😂</div><button onclick="nextFinal()">Aceptar</button></div>
 <div class="container" id="final"><img src="cerveza.png" class="beer"><p class="note">😏 ¡Mal pensados!... Hablábamos de cerveza 🍺</p></div>
 <script>
-const t=new Date().toISOString().slice(0,10);fecha.value=t;
+const hoy = new Date();
+
+const año = hoy.getFullYear();
+const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+const dia = String(hoy.getDate()).padStart(2, '0');
+
+const t = `${año}-${mes}-${dia}`;
 function go(){err.style.display='none'; if(nombre.value.trim()==""){err.textContent="Ingrese sus nombres.";err.style.display='block';return;} if(fecha.value!=t){err.textContent="Seleccione la fecha de hoy.";err.style.display='block';return;} p1.style.display='none';load.style.display='block';let p=0;let i=setInterval(()=>{p+=2;fill.style.width=p+'%';pct.textContent=p+'%';if(p>=100){clearInterval(i);load.style.display='none';docs.style.display='block';}},40);}
 function showResult(){docs.style.display='none';result.style.display='block';}
 function nextFinal(){result.style.display='none';final.style.display='block';}
